@@ -56,3 +56,41 @@ variable "github_tkn" {
   sensitive   = true
   default     = null
 }
+
+
+# ---------------------------------------------------------------------------
+# Microsoft Foundry (from az-resources) referenced by AI Gateway
+# ---------------------------------------------------------------------------
+variable "foundry_name" {
+  type        = string
+  description = "Name of the Azure Foundry resource (e.g. msf-ag83-cm-foundry-001); used as model provider service id"
+}
+
+variable "foundry_services_endpoint" {
+  type        = string
+  description = "Foundry resource base URL, e.g. https://msf-ag83-cm-foundry-001.services.ai.azure.com"
+}
+
+variable "foundry_api_key" {
+  type        = string
+  description = "API key of the Foundry resource"
+  sensitive   = true
+}
+
+variable "foundry_deployment_names" {
+  type        = list(string)
+  description = "Model deployments on the Foundry resource (e.g. [\"gpt-5.4\"]); one AI Gateway model service is registered per deployment"
+  default     = []
+}
+
+variable "ai_gateway_schema" {
+  type        = string
+  description = "UC schema hosting AI Gateway provider and model services, in the form <catalog>.<schema>"
+  default     = "platform_catalog.ai_provider"
+}
+
+variable "ai_gateway_native_api_types" {
+  type        = list(string)
+  description = "Provider-native API types exposed for each Foundry model target"
+  default     = ["openai/v1/chat/completions", "openai/v1/responses"]
+}
