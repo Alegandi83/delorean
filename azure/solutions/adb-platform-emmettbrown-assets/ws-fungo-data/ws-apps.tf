@@ -14,7 +14,7 @@ resource "databricks_app" "this" {
     {
       name = "serving-endpoint"
       serving_endpoint = {
-        name       = "databricks-llama-4-maverick"
+        name       = "databricks-claude-sonnet-5-5"
         permission = "CAN_QUERY"
       }
     }]
