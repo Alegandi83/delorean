@@ -82,6 +82,11 @@ module "adb-platform-emmettbrown-consumer-assets" {
   adls_path                         = module.adb-platform-emmettbrown.consumer_storage_url
   github_usr                        = var.github_usr 
   github_tkn                        = var.github_tkn 
+
+  foundry_name                      = module.slq-database.foundry_name
+  foundry_services_endpoint         = module.slq-database.foundry_services_endpoint
+  foundry_api_key                   = module.slq-database.foundry_api_key
+  foundry_deployment_names          = module.slq-database.foundry_deployment_names
   providers = {
     databricks = databricks.emmettbrown-consumer-workspace
   }
