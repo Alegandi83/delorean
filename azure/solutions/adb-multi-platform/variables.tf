@@ -24,6 +24,12 @@ variable "cm_location" {
   description = "(Required) The location for the resources in this module"
 }
 
+variable "cm_location_secondary" {
+  type        = string
+  description = "(Optional) Secondary region of the cm resources, used only by the AI services: Foundry and its project, the Azure AI Gateway, Log Analytics and Application Insights. null = cm_location."
+  default     = null
+}
+
 variable "deploy_id" {
   type        = string
   description = "(Required) The global unique identifier for the owner of deployment: e.g. ag83"

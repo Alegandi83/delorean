@@ -15,6 +15,7 @@ eb_producer_name                = "datanostrum"
 eb_consumer_name                = "fungodata"
 
 cm_location                     = "northeurope"
+cm_location_secondary           = "swedencentral" #AI services: Foundry, Azure AI Gateway, Log Analytics, App Insights
 cm_deploy_env                   = "cm"          #environment / platform identifier
 cm_producer_name                = "producer"
 cm_consumer_name                = "consumer"

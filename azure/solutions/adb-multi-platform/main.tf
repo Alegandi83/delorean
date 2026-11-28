@@ -5,6 +5,7 @@ module "slq-database" {
   source                            = "../../modules/az-resources"
   tenant_id                         = var.tenant_id 
   resource_group_location           = var.cm_location
+  secondary_location                = var.cm_location_secondary
   deploy_id                         = var.deploy_id
   deploy_env                        = var.cm_deploy_env
   deploy_prj                        = var.deploy_prj

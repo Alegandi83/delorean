@@ -1,7 +1,13 @@
+# The AI services (Foundry, its project, the Azure AI Gateway, Log Analytics and
+# Application Insights) live in the secondary region; everything else stays in resource_group_location.
+locals {
+  secondary_location = coalesce(var.secondary_location, azurerm_resource_group.rg.location)
+}
+
 # Microsoft Foundry resource (AIServices account with project management enabled)
 resource "azurerm_cognitive_account" "foundry" {
   name                          = "msf-${var.deploy_id}-${var.deploy_env}-foundry-${var.deploy_ver}"
-  location                      = azurerm_resource_group.rg.location
+  location                      = local.secondary_location
   resource_group_name           = azurerm_resource_group.rg.name
   kind                          = "AIServices"
   sku_name                      = var.foundry_sku_name
@@ -24,7 +30,7 @@ resource "azurerm_cognitive_account" "foundry" {
 resource "azurerm_cognitive_account_project" "foundry_project" {
   name                 = "prj-${var.deploy_id}-${var.deploy_env}-foundry-${var.deploy_ver}"
   cognitive_account_id = azurerm_cognitive_account.foundry.id
-  location             = azurerm_resource_group.rg.location
+  location             = local.secondary_location
   display_name         = "prj-${var.deploy_id}-${var.deploy_env}-foundry-${var.deploy_ver}"
   description          = "Foundry project ${var.deploy_id}-${var.deploy_env}-${var.deploy_ver}"
   tags                 = var.tags

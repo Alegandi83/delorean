@@ -4,6 +4,7 @@
 # Compiled files
 *.tfstate
 *.tfstate.backup
+*.tfstate.*.backup
 *.tfstate.lock.
 *.terraform.lock.hcl
 
